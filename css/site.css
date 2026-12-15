@@ -386,6 +386,40 @@ img, svg { max-width: 100%; height: auto; display: block; }
   color: var(--color-muted);
 }
 
+/* ---------- career path strip · compact "where I've worked" ---------- */
+/* One row per studio: logo + name/role + years. The homepage's at-a-glance
+   credibility cue; the full bulleted walk lives on the About page. */
+.path-strip { list-style: none; margin: 0; padding: 0; }
+.path-strip li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+}
+.path-strip li:last-child { border-block-end: var(--rule-hair) solid var(--color-rule); }
+.path-strip__logo {
+  width: 32px; height: 32px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+/* mark the current role, echoing the xp-tree's is-now accent */
+.path-strip li.is-now .path-strip__co { color: var(--color-accent); }
+.path-strip__co { font-family: var(--font-display); font-weight: 700; }
+.path-strip__role { font-family: var(--font-body); font-weight: 400; color: var(--color-muted); }
+.path-strip__when {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+@media (max-width: 34rem) {
+  .path-strip li { grid-template-columns: auto 1fr; row-gap: var(--space-2xs); }
+  .path-strip__when { grid-column: 2; }
+  .path-strip__role { display: block; }
+}
+
 /* ---------- section heads · S2 hanging ---------- */
 .head-hang { padding-block: var(--space-3xl) var(--space-xl); }
 /* first head under a page-head doesn't need the full leading gap */
