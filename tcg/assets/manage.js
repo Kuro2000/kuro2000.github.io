@@ -10,7 +10,7 @@ crest.outerHTML = crestSVG('K'); searchIcon.outerHTML = ICON.search; addBtn.inne
 document.querySelectorAll('[data-close]').forEach(b => { if (b.classList.contains('icon-btn')) b.innerHTML = ICON.x; });
 
 const DRAFT_KEY = 'tcg.draft';
-const EMPTY = () => ({ version: 1, updated: '', shop: { name: '', tagline: '', messenger: '', zalo: '', payment: 'Chuyển khoản VietQR', note: '' }, cards: [] });
+const EMPTY = () => ({ version: 1, updated: '', shop: { name: '', tagline: '', messenger: '', payment: 'Chuyển khoản VietQR', note: '' }, cards: [] });
 let S = loadSettings();
 let db = EMPTY();          // the collection being edited
 let sha = null;            // sha of collection.json on GitHub when it was read
@@ -201,7 +201,7 @@ function openSettings() {
     <p class="section-title">Shop</p>
     ${f('sName', 'Tên shop', db.shop.name, 'placeholder="vd. Kuro Card"')}
     ${f('sTag', 'Dòng giới thiệu', db.shop.tagline, 'placeholder="vd. Card FAB tiếng Nhật, giao toàn quốc"')}
-    <div class="two">${f('sMsgr', 'Link Messenger', db.shop.messenger, 'type="url" placeholder="https://m.me/…"')}${f('sZalo', 'Link Zalo', db.shop.zalo, 'type="url" placeholder="https://zalo.me/…"')}</div>
+    ${f('sMsgr', 'Link Messenger', db.shop.messenger, 'type="url" placeholder="https://m.me/…"', 'Nút "Nhắn mua" trên trang bán mở link này.')}
     ${f('sPay', 'Cách thanh toán', db.shop.payment, 'placeholder="Chuyển khoản VietQR"')}
     ${f('sNote', 'Ghi chú cuối trang bán', db.shop.note, 'placeholder="vd. Ship COD toàn quốc, đóng toploader"')}
     <p class="section-title">GitHub</p>
@@ -216,7 +216,7 @@ function openSettings() {
 }
 function readSettings() {
   const v = id => setForm.querySelector('#' + id).value.trim();
-  db.shop = { name: v('sName'), tagline: v('sTag'), messenger: v('sMsgr'), zalo: v('sZalo'), payment: v('sPay'), note: v('sNote') };
+  db.shop = { ...db.shop, name: v('sName'), tagline: v('sTag'), messenger: v('sMsgr'), payment: v('sPay'), note: v('sNote') };
   return { ...S, token: v('gToken'), owner: v('gOwner'), branch: v('gBranch') || 'main', dataRepo: v('gData'), pagesRepo: v('gPages') };
 }
 

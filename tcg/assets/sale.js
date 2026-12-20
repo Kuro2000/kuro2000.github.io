@@ -122,7 +122,7 @@ function showCard(id) {
     ['tình trạng', COND[c.cond] || c.cond], ['ngôn ngữ', [LANG[c.lang] || c.lang, EDITION[c.edition]].filter(Boolean).join(' · ')]];
   if (c.cls) spec.push(['class', [c.cls, c.talent].filter(Boolean).join(' · ')]);
   if (c.game === 'FAB' && c.pitch) spec.push(['pitch', `${c.pitch} · ${PITCH[c.pitch] || ''}`]);
-  const msgr = chatLink('messenger', c), zalo = chatLink('zalo', c);
+  const msgr = chatLink('messenger', c);
   detail.innerHTML = `<div class="stage"><div class="grab"></div>
       <button class="icon-btn close" data-close aria-label="Đóng">${ICON.x}</button>
       ${artHTML(c, { big: true, lazy: false })}
@@ -134,10 +134,9 @@ function showCard(id) {
       <div class="pricebig"><b class="num">${vnd(c.price)}</b><span class="num">còn ${c.qty} bản</span></div>
       <div class="actions">
         ${msgr ? `<a class="btn primary" href="${esc(msgr)}" target="_blank" rel="noopener" data-copy="${esc(c.id)}">Messenger</a>` : ''}
-        ${zalo ? `<a class="btn" href="${esc(zalo)}" target="_blank" rel="noopener" data-copy="${esc(c.id)}">Zalo</a>` : ''}
-        <button class="btn${msgr || zalo ? ' wide' : ' primary wide'}" data-copy="${esc(c.id)}">${ICON.copy}Chép tin nhắn mua</button>
+        <button class="btn${msgr ? '' : ' primary wide'}" data-copy="${esc(c.id)}">${ICON.copy}Chép tin nhắn mua</button>
       </div>
-      <p class="hint">Bấm nút nào cũng chép sẵn tin nhắn có tên card; dán vào khung chat là xong.${c.game === 'FAB' ? ` <a href="https://fabrary.net/cards?query=${encodeURIComponent(c.name)}" target="_blank" rel="noopener">Xem card trên Fabrary ↗</a>` : ''}</p>
+      <p class="hint">Bấm Messenger là tin nhắn có tên card được chép sẵn; dán vào khung chat là xong.${c.game === 'FAB' ? ` <a href="https://fabrary.net/cards?query=${encodeURIComponent(c.name)}" target="_blank" rel="noopener">Xem card trên Fabrary ↗</a>` : ''}</p>
     </div>`;
   history.replaceState(null, '', location.pathname + location.search + '#card=' + encodeURIComponent(id));
   openDialog(detail);
@@ -182,7 +181,7 @@ function setShop(shop, updated, count) {
   const when = updated ? new Date(updated).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
   heroLine.textContent = [`${count} card`, when && `cập nhật ${when}`, SHOP.payment].filter(Boolean).join(' · ');
   if (SHOP.payment) payLine.textContent = SHOP.payment;
-  const chat = SHOP.messenger || SHOP.zalo;
+  const chat = SHOP.messenger;
   if (chat) {
     chatTop.href = chat; chatTop.hidden = false; chatTop.innerHTML = ICON.chat; chatTop.target = '_blank'; chatTop.rel = 'noopener';
     chatBar.href = chat; chatBar.target = '_blank'; chatBar.rel = 'noopener'; buybar.hidden = false;
