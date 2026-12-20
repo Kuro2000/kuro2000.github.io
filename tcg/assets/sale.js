@@ -78,6 +78,7 @@ function render() {
     games.map(v => `<button class="chip${g.has(v) ? ' on' : ''}" data-game="${esc(v)}">${esc(v)}<span class="count num">${CARDS.filter(c => c.game === v).length}</span></button>`).join('');
   side.innerHTML = sheetBody.innerHTML = panelHTML();
   applyF.textContent = `Xem ${list.length} card`;
+  document.body.classList.toggle('noshop', !CARDS.length);
   grid.innerHTML = !CARDS.length ? '<div class="state"><b>Shop chưa đăng card nào</b>Quay lại sau nhé, hoặc nhắn shop để hỏi card bạn cần.</div>'
     : list.length ? list.map(tileHTML).join('')
     : `<div class="state"><b>Không có card khớp</b>Thử bớt một bộ lọc hoặc đổi chữ tìm.<button class="btn" data-all>Xoá lọc</button></div>`;
@@ -176,7 +177,6 @@ function setShop(shop, updated, count) {
   const name = SHOP.name || 'Card đang bán';
   document.title = SHOP.name ? `${name} · Card đang bán` : name;
   shopName.textContent = name;
-  if (SHOP.tagline) shopTag.textContent = SHOP.tagline;
   crest.outerHTML = crestSVG(SHOP.letter || name.trim()[0] || 'C');
   const when = updated ? new Date(updated).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
   heroLine.textContent = [`${count} card`, when && `cập nhật ${when}`, SHOP.payment].filter(Boolean).join(' · ');
