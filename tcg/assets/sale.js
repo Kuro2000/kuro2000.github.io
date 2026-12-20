@@ -175,7 +175,7 @@ sort.addEventListener('change', () => { state.sort = sort.value; render(); });
 function setShop(shop, updated, count) {
   SHOP = shop || {};
   const name = SHOP.name || 'Card đang bán';
-  document.title = `${name} · Card đang bán`;
+  document.title = SHOP.name ? `${name} · Card đang bán` : name;
   shopName.textContent = name;
   if (SHOP.tagline) shopTag.textContent = SHOP.tagline;
   crest.outerHTML = crestSVG(SHOP.letter || name.trim()[0] || 'C');
