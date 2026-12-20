@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Card đang bán</title>
+<meta name="description" content="Danh sách card TCG đang bán: Flesh and Blood, Pokémon, MTG, One Piece. Nhắn shop để mua.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 42'%3E%3Cpath d='M19 1 36 7v13c0 10-7 17-17 21C9 37 2 30 2 20V7z' fill='%23d9a54a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/sale.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span id="crest"></span>
+  <div class="brand"><b id="shopName">Card đang bán</b><span id="shopTag">Card FAB · Pokémon · MTG · One Piece</span></div>
+  <div class="spacer"></div>
+  <a class="icon-btn" id="chatTop" href="#" aria-label="Nhắn shop" hidden></a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 class="title">Card đang bán</h1>
+    <div class="rule"><i></i></div>
+    <p class="num" id="heroLine">Đang tải danh sách…</p>
+  </section>
+
+  <section class="tools" aria-label="Tìm và lọc">
+    <label class="search" id="searchBox">
+      <span id="searchIcon"></span>
+      <input id="q" type="search" placeholder="Tên, set, mã số… (vd: wtr167, jp, rf)" aria-label="Tìm card" autocomplete="off" spellcheck="false">
+      <button type="button" class="clear" id="clearQ" aria-label="Xoá chữ tìm"></button>
+      <span class="sep"></span>
+      <button type="button" class="filterbtn" id="openF" aria-haspopup="dialog">Lọc <span class="badge num" id="fcount" hidden></span></button>
+    </label>
+    <div class="chips" id="gameChips"></div>
+    <div class="tokens" id="tokens"></div>
+    <div class="row">
+      <span class="result num" id="result" aria-live="polite"></span>
+      <label class="sortsel"><span class="sr">Sắp xếp</span>
+        <select id="sort">
+          <option value="new">Mới nhất</option>
+          <option value="low">Giá thấp đến cao</option>
+          <option value="high">Giá cao đến thấp</option>
+          <option value="name">Tên A–Z</option>
+        </select><span id="sortIcon"></span></label>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="side" id="side" aria-label="Bộ lọc"></aside>
+    <section class="grid" id="grid" aria-label="Danh sách card"></section>
+  </div>
+</main>
+<footer class="site" id="siteFoot"></footer>
+
+<div class="buybar" id="buybar" hidden>
+  <p>Chọn card để xem chi tiết và nhắn shop.<br><span id="payLine">Chuyển khoản VietQR.</span></p>
+  <a class="btn primary" id="chatBar" href="#">Nhắn mua</a>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="fsheet" id="fsheet" role="dialog" aria-modal="true" aria-labelledby="fsTitle" hidden>
+  <div class="grab"></div>
+  <header><b id="fsTitle">Bộ lọc</b><button class="icon-btn" id="closeF" aria-label="Đóng bộ lọc"></button></header>
+  <div class="body" id="sheetBody"></div>
+  <footer><button class="btn" id="resetF">Xoá lọc</button><button class="btn primary" id="applyF">Xem card</button></footer>
+</section>
+
+<article class="sheet" id="detail" role="dialog" aria-modal="true" aria-labelledby="dName" hidden></article>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="module" src="assets/sale.js"></script>
+</body>
+</html>

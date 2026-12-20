@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quản lý card</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 42'%3E%3Cpath d='M19 1 36 7v13c0 10-7 17-17 21C9 37 2 30 2 20V7z' fill='%23d9a54a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/manage.css">
+</head>
+<body>
+<nav class="side" aria-label="Menu">
+  <div class="brand"><span id="crest"></span><div><b>Kho card</b><span>Trang quản lý riêng</span></div></div>
+  <button class="nav on" id="navAll">Bộ sưu tập <span class="n num" id="navCount"></span></button>
+  <button class="nav" id="navAdd">Thêm card</button>
+  <button class="nav" id="navSettings">Cài đặt</button>
+  <a class="nav" href="./" target="_blank" rel="noopener">Xem trang bán ↗</a>
+  <div class="foot">
+    <span id="connLine"><i class="dot"></i>Chưa kết nối GitHub</span>
+    <span id="savedLine"></span>
+  </div>
+</nav>
+
+<main>
+  <div class="bar">
+    <h1>Bộ sưu tập</h1>
+    <span class="pill warn" id="unsaved" hidden><i></i><span></span></span>
+    <div class="spacer"></div>
+    <button class="btn" id="addBtn"></button>
+    <button class="btn" id="saveBtn">Lưu</button>
+    <button class="btn primary" id="pubBtn">Đăng bán</button>
+  </div>
+
+  <div id="notices"></div>
+
+  <section class="stats" id="stats" aria-label="Tổng quan"></section>
+
+  <section class="tools" aria-label="Tìm và lọc">
+    <label class="search"><span id="searchIcon"></span><input id="q" type="search" placeholder="Tìm tên, mã, set…" aria-label="Tìm card" autocomplete="off"></label>
+    <div class="seg" id="segSale" role="group" aria-label="Trạng thái bán"></div>
+    <div class="seg" id="segGame" role="group" aria-label="Game"></div>
+    <div class="spacer"></div>
+    <span class="muted num" id="shown"></span>
+  </section>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Card</th><th>Game</th><th>Ngôn ngữ</th><th>Tình trạng</th><th>Số lượng</th><th class="r">Giá bán</th><th>Bán</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden></div>
+  </div>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="cardDrawer" role="dialog" aria-modal="true" aria-labelledby="cdTitle" hidden>
+  <header><h2 id="cdTitle">Thêm card</h2><button class="icon-btn" data-close aria-label="Đóng"></button></header>
+  <form class="body" id="cardForm" autocomplete="off"></form>
+  <footer>
+    <button class="btn danger" id="delBtn" type="button">Xoá card</button>
+    <div class="grp"><button class="btn" data-close type="button">Huỷ</button><button class="btn primary" id="okBtn" type="button">Thêm vào kho</button></div>
+  </footer>
+</aside>
+
+<aside class="drawer" id="setDrawer" role="dialog" aria-modal="true" aria-labelledby="sdTitle" hidden>
+  <header><h2 id="sdTitle">Cài đặt</h2><button class="icon-btn" data-close aria-label="Đóng"></button></header>
+  <form class="body" id="setForm" autocomplete="off"></form>
+  <footer>
+    <button class="btn" id="testBtn" type="button">Thử kết nối</button>
+    <div class="grp"><button class="btn" data-close type="button">Huỷ</button><button class="btn primary" id="setOk" type="button">Lưu cài đặt</button></div>
+  </footer>
+</aside>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<script type="module" src="assets/manage.js"></script>
+</body>
+</html>

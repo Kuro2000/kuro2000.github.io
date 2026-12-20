@@ -1,0 +1,117 @@
+/* TCG shop design tokens, theme "Armory" (FAB-flavoured). Shared by index.html (sale page) and manage.html.
+   Taken from the feel of fabtcg.com (deep umber night, parchment, heavy small-caps serif, ruled diamond dividers) and
+   fabrary.net (red / yellow / blue pitch pills under each card). No FAB logo or art is used: the shop stays its own.
+   Dark "Đêm" is the default; light "Giấy da" (parchment) on request or by the visitor's OS setting.
+   Fonts carry the Vietnamese subset: Alegreya SC (headings, shop name), Alegreya Sans (text). Contrast: see the brief. */
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700;800;900&family=Alegreya+Sans:wght@400;500;700;800&display=swap');
+
+:root {
+  --bg: #1a120c;            /* umber night */
+  --surface: #2a1e15;
+  --surface-2: #35271c;
+  --line: #4a3727;
+  --text: #f6e7c9;          /* parchment ink on night, 16:1 */
+  --text-2: #c4ab86;        /* 8.9:1 */
+  --accent: #d9a54a;        /* armory gold: primary buttons, active states, 8.8:1 */
+  --on-accent: #1a0f05;
+  --parch: #f3e2c0;         /* card label panel, both themes */
+  --ink: #3d2c29;           /* text on parchment, 10.3:1 */
+  --ink-2: #6e5646;         /* 5.3:1 */
+  --blood: #8e1b14;         /* price on parchment 7.1:1; light theme's primary */
+  --good: #6cc48a;
+  --warn: #e7a13c;
+  --danger: #e2584f;
+  --ring: #d9a54a;
+  --pitch-1: #c8261e; --pitch-2: #e8c547; --pitch-3: #3a8fd6;
+  --foil: linear-gradient(115deg, #ff9a9e 0%, #fad0c4 18%, #a1c4fd 40%, #c2e9fb 55%, #d4fc79 75%, #f6d365 100%);
+  --cold: linear-gradient(115deg, #c9d6ff 0%, #f0f4ff 45%, #9fb7ff 100%);
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+  --shadow: 0 10px 28px rgba(0,0,0,.45);
+  --font: 'Alegreya Sans', system-ui, sans-serif;
+  --display: 'Alegreya SC', Georgia, serif;
+  --page: radial-gradient(1200px 700px at 50% -10%, #3a2616 0%, transparent 70%), #1a120c;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f4e8d0; --surface: #fbf4e4; --surface-2: #efe0c3; --line: #dcc8a3;
+  --text: #2e211c; --text-2: #6a5444; --accent: #8e1b14; --on-accent: #ffffff; --ring: #8e1b14;
+  --parch: #fffaf0; --shadow: 0 8px 20px rgba(80,50,20,.16);
+  --page: radial-gradient(1200px 600px at 50% -10%, #fbf1dc 0%, transparent 70%), #f4e8d0;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--page); color: var(--text); font: 400 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.sc { font-family: var(--display); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ruled divider with a diamond in the middle, as on fabtcg.com */
+.rule { display: flex; align-items: center; gap: 14px; color: var(--accent); }
+.rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent); }
+.rule i { width: 9px; height: 9px; transform: rotate(45deg); background: currentColor; flex: none; }
+.title { font: 800 22px/1.1 var(--display); letter-spacing: .04em; text-transform: uppercase; text-align: center; }
+
+/* buttons: squared-off, like the FAB site */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface-2); font-weight: 700; cursor: pointer;
+  transition: background .15s, filter .15s; }
+a.btn { text-decoration: none; }
+.btn:hover { background: var(--line); }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; font-family: var(--display); font-size: 17px; letter-spacing: .03em; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 36px; padding: 0 14px; border-radius: var(--r-sm); border: 1px solid var(--line); background: transparent;
+  color: var(--text-2); font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.chip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 700; }
+.chip .count { opacity: .65; font-size: 13px; }
+
+/* finish tags and FAB rarity gem */
+.tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; font-size: 11.5px;
+  font-weight: 800; letter-spacing: .02em; color: #1a120c; background: #e9dcc2; }
+.tag.foil { background: var(--foil); }
+.tag.cold { background: var(--cold); }
+.tag.dim { background: var(--surface-2); color: var(--text-2); }
+.gem { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font: 800 11px var(--display);
+  color: #1a120c; background: #d7c6a5; border: 1px solid rgba(0,0,0,.35); }
+.gem.M { background: #e07a5f; } .gem.L { background: #e8c547; } .gem.F { background: #7fd6c4; } .gem.R { background: #8fb4e6; } .gem.S { background: #b58fe0; } .gem.V { background: linear-gradient(135deg,#f6d365,#fda085); }
+
+/* pitch pills, as on fabrary.net */
+.pitch { display: flex; gap: 4px; }
+.pitch i { height: 6px; width: 26px; border-radius: 9px; }
+.pitch .p1 { background: var(--pitch-1); } .pitch .p2 { background: var(--pitch-2); } .pitch .p3 { background: var(--pitch-3); }
+
+/* card art: the picture comes from a link; with no picture (or a broken link) the card name shows on a warm panel */
+.art { position: relative; aspect-ratio: 63 / 88; border-radius: 6px; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--surface-2), var(--bg)); color: var(--text-2); text-align: center;
+  font: 700 13px/1.25 var(--display); padding: 10%; }
+.art::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); pointer-events: none; }
+.art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Foil overlays. Rainbow Foil (RF): a moving rainbow band plus sparkle. Cold Foil (CF): a cold silver sheen over an
+   etched texture. Both sweep slowly; on hover they follow the pointer (--px, --py set by script). */
+.art .shine { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; }
+.art.is-foil .shine {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.9) 0 1px, transparent 2px) 0 0 / 23px 29px,
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,.7) 0 1px, transparent 2px) 0 0 / 31px 37px,
+    linear-gradient(115deg, transparent 18%, #ff3d8b 28%, #ffd23f 36%, #3dffb4 44%, #3db8ff 52%, #a63dff 60%, transparent 70%) var(--px, 0%) var(--py, 0%) / 300% 300%;
+  mix-blend-mode: color-dodge; opacity: .42; animation: sweep 7s ease-in-out infinite alternate; }
+.art.is-cold .shine {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.10) 0 1px, transparent 1px 5px),
+    linear-gradient(120deg, transparent 22%, rgba(255,255,255,.95) 42%, rgba(190,215,255,.8) 50%, rgba(255,255,255,.95) 56%, transparent 72%) var(--px, 0%) var(--py, 0%) / 300% 300%;
+  mix-blend-mode: overlay; opacity: .85; animation: sweep 5s ease-in-out infinite alternate; }
+.foilcard { transition: transform .25s ease; transform-style: preserve-3d; }
+.foilcard.live .shine { animation: none; }
+@keyframes sweep { from { background-position: 0 0, 0 0, 0% 0%; } to { background-position: 0 0, 0 0, 100% 100%; } }
+.tag.rf { background: var(--foil); } .tag.cf { background: var(--cold); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .art .shine { animation: none !important; } .foilcard { transform: none !important; } }
